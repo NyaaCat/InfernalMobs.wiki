@@ -29,3 +29,10 @@ If a level 2 mob killed, A & B will be dropped with the ratio 2:1
 - Random lore line is no longer supported
 - mobType specific item drop is no longer supported
 - enchantments cannot be added by chance
+## How to update?
+- Close server
+- Backup old config
+- Replace old jar file with new ones
+- Start the server
+- Now the `loot_v2.yml` file should be automatically created.
+- Now you can remove `loot.yml`
