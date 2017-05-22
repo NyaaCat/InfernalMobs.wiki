@@ -36,3 +36,8 @@ If a level 2 mob killed, A & B will be dropped with the ratio 2:1
 4. Start the server
 5. Now the `loot_v2.yml` file should be automatically created.
 6. Now you can remove `loot.yml`
+## How to check chance?
+```
+/im checkchance level {level}: What items a Lv.{level} infernalMob will drop?
+/im checkchance item {itemName}: If an {itemName} is dropped, which level the infernalMob could be?
+```
