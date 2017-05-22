@@ -1,0 +1,31 @@
+## Overview
+The new configure file consists of two big sections:
+- `lootItems`: Defines the items to be dropped
+- `dropMap`: Defines the item drop distribution for each level
+
+All ranges are represented by string: `String.format("%d-%d", min, max)`
+
+## lootItems
+- `lootItems.{itemName}.item` The item to be dropped. Bukkit's `ItemStack` class.
+- `lootItems.{itemName}.amountRange` Amount of the item. This will overwrite the amount in `item`
+- `lootItems.{itemName}.damageRange` The damageValue of the item. This will overwrite the damageValue in `item`
+- `lootItems.{itemName}.extraEnchants` Extra Enchantments `Map<EnchantmentName, LevelRangePair>`. This will be added to `item`
+- `lootItems.{itemName}.commands` List of commands to be executed when an infernalMob is killed. `{player}` will be replaced by killer's name. `List<String>`
+
+## dropMap
+`dropMap.level-{level}.{itemName}`: The weight of {itemName} if a Lv.{level} infernalMob is killed.
+
+For example:
+``` yaml
+dropMap.level-1.itemA: 1.0
+dropMap.level-1.itemB: 2.0
+dropMap.level-2.itemA: 2.0
+dropMap.level-2.itemB: 1.0
+```
+If a level 1 mob killed, A & B will be dropped with the ratio 1:2  
+If a level 2 mob killed, A & B will be dropped with the ratio 2:1
+## Difference compared to old config
+- Random item name is no longer supported
+- Random lore line is no longer supported
+- mobType specific item drop is no longer supported
+- enchantments cannot be added by chance
