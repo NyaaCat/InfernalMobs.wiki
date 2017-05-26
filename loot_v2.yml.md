@@ -41,3 +41,14 @@ If a level 2 mob killed, A & B will be dropped with the ratio 2:1
 /im checkchance level {level}: What items a Lv.{level} infernalMob will drop?
 /im checkchance item {itemName}: If an {itemName} is dropped, which level the infernalMob could be?
 ```
+## In-game edit
+You can add an item as looting by issuing `/im addloot <itemName>`. You must hold the item in main hand.  
+For the following four special configurations, you have to modify the config file manually:
+- random damageValue
+- random stack size
+- random enchantment level
+- customized commands
+
+You can set item drop weight by issuing `/im addloot <level> <itemName> <weight>`.  
+This command will set the drop weight of \<itemName\> for Lv.\<level\> infernal mobs to \<weight\>.  
+Note that a zero or negative weight will remove the drop form that level.
